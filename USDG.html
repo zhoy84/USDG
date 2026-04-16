@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>USDG | Ultra Stable Dollar Governance</title>
     <meta name="description" content="Over-collateralized (150%+) stablecoin protocol with DAO governance">
@@ -164,6 +167,26 @@
             display: flex;
             align-items: center;
             gap: 16px;
+        }
+        
+        .language-switch {
+            margin-left: 24px;
+        }
+        
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .lang-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
         }
         
         .btn {
@@ -471,11 +494,16 @@
             margin-bottom: 16px;
         }
         
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
         .section-title {
             font-family: 'Cormorant Garamond', serif;
             font-size: 48px;
             font-weight: 600;
-            color: var(--paper);
+            color: var(--ink);
             margin-bottom: 16px;
         }
         
@@ -550,6 +578,51 @@
             font-weight: 600;
             color: var(--ink);
             margin-bottom: 24px;
+        }
+        
+        /* Governance */
+        .governance {
+            padding: 120px 0;
+            background: var(--ink);
+        }
+        
+        .governance-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+        
+        .governance-card {
+            background: var(--ink-light);
+            border: 1px solid var(--ink-mid);
+            border-radius: 8px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+        
+        .governance-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+        
+        .governance-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+            color: #888888;
+        }
+        
+        .governance-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--paper);
+            margin-bottom: 12px;
+        }
+        
+        .governance-card p {
+            font-size: 14px;
+            color: #888;
+            line-height: 1.7;
         }
         
         .tokenomics-info p {
@@ -729,7 +802,7 @@
         
         .roadmap-item li {
             font-size: 14px;
-            color: var(--text-muted);
+            color: #444;
             padding: 8px 0;
             padding-left: 20px;
             position: relative;
@@ -768,6 +841,7 @@
         
         .footer-logo .logo-text {
             font-size: 22px;
+            color: var(--gold);
         }
         
         .footer-links {
@@ -777,7 +851,7 @@
         
         .footer-links a {
             font-size: 13px;
-            color: var(--text-muted);
+            color: #FFFFFF;
             text-decoration: none;
             transition: color 0.2s;
         }
@@ -870,7 +944,7 @@
     <!-- Header -->
     <header>
         <div class="container header-inner">
-            <a href="#" class="logo">
+            <a href="USDG.html" class="logo">
                 <div class="logo-mark"></div>
                 <div>
                     <div class="logo-text">USDG</div>
@@ -883,9 +957,8 @@
                 <a href="#governance">Governance</a>
                 <a href="#roadmap">Roadmap</a>
             </nav>
-            <div class="header-cta">
-                <a href="#" class="btn btn-outline">Documentation</a>
-                <a href="#" class="btn btn-fill">Launch App</a>
+            <div class="language-switch">
+                <button onclick="toggleLanguage()" class="lang-btn">中/EN</button>
             </div>
         </div>
     </header>
@@ -916,8 +989,8 @@
                         </div>
                     </div>
                     <div class="hero-buttons">
-                        <a href="#" class="btn btn-fill">Mint USDG</a>
-                        <a href="#" class="btn btn-outline">Read Whitepaper</a>
+<a href="#tokenomics" class="btn btn-fill">Mint USDG</a>
+                <a href="#governance" class="btn btn-outline">Read Whitepaper</a>
                     </div>
                 </div>
                 
@@ -946,10 +1019,10 @@
     <!-- Features -->
     <section class="features" id="features">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header" style="text-align: center; margin-bottom: 60px;">
                 <div class="section-label">Protocol Features</div>
-                <h2 class="section-title">Built for Stability</h2>
-                <p class="section-desc">Every design decision prioritizes stability, security, and decentralization.</p>
+                <h2 class="section-title" style="color: var(--paper);">Built for Stability</h2>
+                <p class="section-desc" style="color: #888;">Every design decision prioritizes stability, security, and decentralization.</p>
             </div>
             
             <div class="features-grid">
@@ -1073,12 +1146,49 @@
         </div>
     </section>
     
+    <!-- Governance -->
+    <section class="governance" id="governance">
+        <div class="container">
+            <div class="section-header" style="text-align: center; margin-bottom: 60px;">
+                <div class="section-label">Decentralized</div>
+                <h2 class="section-title" style="color: var(--paper);">DAO Governance</h2>
+                <p class="section-desc" style="color: #888;">Protocol owned and operated by the community.</p>
+            </div>
+            
+            <div class="governance-grid">
+                <div class="governance-card">
+                    <div class="governance-icon">⚖</div>
+                    <h3>Token Governance</h3>
+                    <p>USDG token holders have voting rights on protocol parameters, upgrades, and treasury management.</p>
+                </div>
+                
+                <div class="governance-card">
+                    <div class="governance-icon">🔧</div>
+                    <h3>Parameter Control</h3>
+                    <p>Adjust collateral ratios, interest rates, and risk parameters through community proposals.</p>
+                </div>
+                
+                <div class="governance-card">
+                    <div class="governance-icon">💰</div>
+                    <h3>Treasury Management</h3>
+                    <p>Protocol treasury controlled by DAO. Funds allocated through transparent governance votes.</p>
+                </div>
+                
+                <div class="governance-card">
+                    <div class="governance-icon">⛨</div>
+                    <h3>Security Council</h3>
+                    <p>Elected community members can execute emergency measures to protect protocol during crises.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
     <!-- Roadmap -->
     <section class="roadmap" id="roadmap">
         <div class="container">
             <div class="section-header">
                 <div class="section-label">Timeline</div>
-                <h2 class="section-title">Roadmap</h2>
+                <h2 class="section-title" style="color: var(--ink);">Roadmap</h2>
                 <p class="section-desc">Our path to building the most secure stablecoin in DeFi.</p>
             </div>
             
@@ -1138,14 +1248,348 @@
                 <span class="logo-text">USDG</span>
             </div>
             <div class="footer-links">
-                <a href="#">Twitter</a>
-                <a href="#">Discord</a>
-                <a href="#">GitHub</a>
-                <a href="#">Docs</a>
-                <a href="#">Medium</a>
+                <a href="https://twitter.com/usdg" target="_blank">Twitter</a>
+                <a href="https://t.me/usdg" target="_blank">Telegram</a>
             </div>
             <div class="footer-copy">© 2026 USDG Protocol · All Rights Reserved</div>
         </div>
     </footer>
+    
+    <!-- Back to Top Button -->
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="back-to-top" title="Back to Top">↑</button>
+    
+    <style>
+    .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: var(--gold);
+        color: var(--ink);
+        border: none;
+        border-radius: 50%;
+        font-size: 20px;
+        cursor: pointer;
+        opacity: 0.8;
+        transition: all 0.3s;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        z-index: 1000;
+    }
+    
+    .back-to-top:hover {
+        opacity: 1;
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+    </style>
+    
+    <script>
+    const translations = {
+        en: {
+            protocol: "Protocol",
+            tokenomics: "Tokenomics",
+            governance: "Governance",
+            roadmap: "Roadmap",
+            heroLabel: "Decentralized Stablecoin Protocol",
+            heroTitle: "Sound Money for",
+            heroTitleDeFi: "DeFi",
+            heroDesc: "Ultra Stable Dollar Governance (USDG) is an over-collateralized stablecoin protocol with 150%+ collateral ratio. Governed by a transparent, community-owned DAO.",
+            collateralRatio: "Collateral Ratio",
+            usdPeg: "USD Peg",
+            governanceLabel: "Governance",
+            mintUsdg: "Mint USDG",
+            readWhitepaper: "Read Whitepaper",
+            featuresLabel: "Protocol Features",
+            featuresTitle: "Built for Stability",
+            featuresDesc: "Every design decision prioritizes stability, security, and decentralization.",
+            overCollateralized: "Over-Collateralized",
+            overCollateralizedDesc: "150%+ collateral ratio ensures solvency even during extreme market conditions. Fully transparent on-chain.",
+            multiCollateral: "Multi-Collateral",
+            multiCollateralDesc: "Support for blue-chip assets including BTC, ETH, and stablecoins. Diversified risk profile.",
+            daoGovernance: "DAO Governance",
+            daoGovernanceDesc: "Protocol owned by the community. Token holders vote on parameters, upgrades, and treasury.",
+            permissionless: "Permissionless",
+            permissionlessDesc: "Anyone can mint USDG or participate in governance. No gatekeepers, no approval required.",
+            auditedSecurity: "Audited Security",
+            auditedSecurityDesc: "Multiple security audits from leading firms. Bug bounty program and transparent risk management.",
+            crossChain: "Cross-Chain",
+            crossChainDesc: "Deploy across Ethereum, Solana, and more. Bridge seamlessly with trusted infrastructure.",
+            statsCollateral: "Collateral Ratio",
+            statsDebt: "Protocol Debt",
+            statsOnChain: "On-Chain",
+            statsGoverned: "Governed",
+            tokenomicsTitle: "USDG Token",
+            tokenomicsDesc: "The governance token that powers the USDG protocol. Token holders own the protocol and make decisions collectively.",
+            governanceRights: "Protocol Governance Rights",
+            stakingRewards: "Staking Rewards",
+            feeDiscounts: "Fee Discounts:",
+            revenueShare: "Protocol Revenue Share",
+            tokenDistribution: "Token Distribution",
+            tgeQ2: "TGE Q2 2026",
+            community: "Community & Incentives",
+            team: "Team & Development",
+            treasury: "Treasury",
+            investors: "Investors",
+            airdrop: "Airdrop & Marketing",
+            governanceSectionLabel: "Decentralized",
+            governanceSectionTitle: "DAO Governance",
+            governanceSectionDesc: "Protocol owned and operated by the community.",
+            tokenGovernance: "Token Governance",
+            tokenGovernanceDesc: "USDG token holders have voting rights on protocol parameters, upgrades, and treasury management.",
+            parameterControl: "Parameter Control",
+            parameterControlDesc: "Adjust collateral ratios, interest rates, and risk parameters through community proposals.",
+            treasuryManagement: "Treasury Management",
+            treasuryManagementDesc: "Protocol treasury controlled by DAO. Funds allocated through transparent governance votes.",
+            securityCouncil: "Security Council",
+            securityCouncilDesc: "Elected community members can execute emergency measures to protect protocol during crises.",
+            governanceIcons: ["⚖", "🔧", "💰", "⛨"],
+            roadmapSectionLabel: "Timeline",
+            roadmapSectionTitle: "Roadmap",
+            roadmapSectionDesc: "Our path to building the most secure stablecoin in DeFi.",
+            phase1: "PHASE 01 · Q1 2026",
+            phase1Title: "Foundation",
+            phase1Items: ["Smart Contract Development", "Security Audit", "Testnet Launch", "Community Building"],
+            phase2: "PHASE 02 · Q2 2026",
+            phase2Title: "Launch",
+            phase2Items: ["Mainnet Deployment", "USDG Token TGE", "Staking Program", "Initial Vaults"],
+            phase3: "PHASE 03 · Q3 2026",
+            phase3Title: "Expansion",
+            phase3Items: ["Multi-Collateral Support", "Cross-Chain Bridge", "DAO Governance Live", "DeFi Integrations"],
+            phase4: "PHASE 04 · Q4 2026",
+            phase4Title: "Scale",
+            phase4Items: ["Institutional Onboarding", "New Collateral Types", "Protocol Upgrades", "Global Expansion"],
+            footerCopy: "© 2026 USDG Protocol · All Rights Reserved"
+        },
+        zh: {
+            protocol: "协议",
+            tokenomics: "代币经济学",
+            governance: "治理",
+            roadmap: "路线图",
+            heroLabel: "去中心化稳定币协议",
+            heroTitle: "DeFi 稳健货币",
+            heroTitleDeFi: "",
+            heroDesc: "USDG（Ultra Stable Dollar Governance）是一个超额抵押（150%+）的稳定币协议，由透明、社区拥有的 DAO 治理。",
+            collateralRatio: "抵押率",
+            usdPeg: "美元锚定",
+            governanceLabel: "治理",
+            mintUsdg: "铸造 USDG",
+            readWhitepaper: "阅读白皮书",
+            featuresLabel: "协议特性",
+            featuresTitle: "为稳定而生",
+            featuresDesc: "每个设计决策都优先考虑稳定性、安全性和去中心化。",
+            overCollateralized: "超额抵押",
+            overCollateralizedDesc: "150%+ 的抵押率确保即使在极端市场条件下也能保持偿付能力。完全链上透明。",
+            multiCollateral: "多类型抵押",
+            multiCollateralDesc: "支持主流资产作为抵押品，包括 BTC、ETH 和稳定币。风险分散。",
+            daoGovernance: "DAO 治理",
+            daoGovernanceDesc: "协议由社区拥有。代币持有者对参数、升级和资金库进行投票。",
+            permissionless: "无需许可",
+            permissionlessDesc: "任何人都可以铸造 USDG 或参与治理。无门槛，无需审批。",
+            auditedSecurity: "审计安全",
+            auditedSecurityDesc: "多家顶级安全公司审计。漏洞赏金计划和透明的风险管理。",
+            crossChain: "跨链",
+            crossChainDesc: "部署在以太坊、Solana 等多条链上。安全桥接。",
+            statsCollateral: "抵押率",
+            statsDebt: "协议债务",
+            statsOnChain: "链上",
+            statsGoverned: "治理",
+            tokenomicsTitle: "USDG 代币",
+            tokenomicsDesc: "驱动 USDG 协议的治理代币。代币持有者共同拥有协议并做出决策。",
+            governanceRights: "协议治理权",
+            stakingRewards: "质押奖励",
+            feeDiscounts: "费用折扣",
+            revenueShare: "协议收入分成",
+            tokenDistribution: "代币分配",
+            tgeQ2: "2026年Q2 TGE",
+            community: "社区激励",
+            team: "团队开发",
+            treasury: "资金库",
+            investors: "投资者",
+            airdrop: "空投营销",
+            governanceSectionLabel: "去中心化",
+            governanceSectionTitle: "DAO 治理",
+            governanceSectionDesc: "协议由社区拥有和运营。",
+            tokenGovernance: "代币治理",
+            tokenGovernanceDesc: "USDG 代币持有者对协议参数、升级和资金库管理拥有投票权。",
+            parameterControl: "参数控制",
+            parameterControlDesc: "通过社区提案调整抵押率、利率和风险参数。",
+            treasuryManagement: "资金管理",
+            treasuryManagementDesc: "协议资金库由 DAO 控制。资金通过透明的治理投票分配。",
+            securityCouncil: "安全委员会",
+            securityCouncilDesc: "选举产生的社区成员可以在危机时刻执行紧急措施保护协议。",
+            governanceIcons: ["⚖", "🔧", "💰", "⛨"],
+            roadmapSectionLabel: "时间线",
+            roadmapSectionTitle: "路线图",
+            roadmapSectionDesc: "我们建设最安全稳定币的道路。",
+            phase1: "第一阶段 · 2026年Q1",
+            phase1Title: "基础",
+            phase1Items: ["智能合约开发", "安全审计", "测试网上线", "社区建设"],
+            phase2: "第二阶段 · 2026年Q2",
+            phase2Title: "上线",
+            phase2Items: ["主网部署", "USDG 代币 TGE", "质押计划", "初始金库"],
+            phase3: "第三阶段 · 2026年Q3",
+            phase3Title: "扩展",
+            phase3Items: ["多抵押支持", "跨链桥", "DAO 治理上线", "DeFi 集成"],
+            phase4: "第四阶段 · 2026年Q4",
+            phase4Title: "规模化",
+            phase4Items: ["机构采用", "新抵押类型", "协议升级", "全球扩展"],
+            footerCopy: "© 2026 USDG 协议 · 版权所有"
+        }
+    };
+    
+    let currentLang = 'en';
+    
+    // 刷新时回到首页
+    window.addEventListener('DOMContentLoaded', function() {
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+    });
+    
+    window.addEventListener('load', function() {
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+    });
+    
+    function toggleLanguage() {
+        currentLang = currentLang === 'en' ? 'zh' : 'en';
+        updateLanguage();
+    }
+    
+    function updateLanguage() {
+        const t = translations[currentLang];
+        
+        // Nav
+        document.querySelector('nav a[href="#features"]').textContent = t.protocol;
+        document.querySelector('nav a[href="#tokenomics"]').textContent = t.tokenomics;
+        document.querySelector('nav a[href="#governance"]').textContent = t.governance;
+        document.querySelector('nav a[href="#roadmap"]').textContent = t.roadmap;
+        
+        // Hero
+        document.querySelector('.hero-label').textContent = t.heroLabel;
+        document.querySelector('.hero h1').innerHTML = t.heroTitle + ' <span>' + t.heroTitleDeFi + '</span>';
+        document.querySelector('.hero-desc').textContent = t.heroDesc;
+        
+        const stats = document.querySelectorAll('.hero-stat-label');
+        stats[0].textContent = t.statsCollateral;
+        stats[1].textContent = t.statsDebt;
+        stats[2].textContent = t.statsGoverned;
+        
+        document.querySelector('.hero-buttons .btn-fill').textContent = t.mintUsdg;
+        document.querySelector('.hero-buttons .btn-outline').textContent = t.readWhitepaper;
+        
+        // Features
+        document.querySelectorAll('.section-label')[0].textContent = t.featuresLabel;
+        document.querySelectorAll('.section-title')[0].textContent = t.featuresTitle;
+        document.querySelectorAll('.section-desc')[0].textContent = t.featuresDesc;
+        
+        const featureCards = document.querySelectorAll('.feature-card h3');
+        const featureDescs = document.querySelectorAll('.feature-card p');
+        
+        featureCards[0].textContent = t.overCollateralized;
+        featureDescs[0].textContent = t.overCollateralizedDesc;
+        featureCards[1].textContent = t.multiCollateral;
+        featureDescs[1].textContent = t.multiCollateralDesc;
+        featureCards[2].textContent = t.daoGovernance;
+        featureDescs[2].textContent = t.daoGovernanceDesc;
+        featureCards[3].textContent = t.permissionless;
+        featureDescs[3].textContent = t.permissionlessDesc;
+        featureCards[4].textContent = t.auditedSecurity;
+        featureDescs[4].textContent = t.auditedSecurityDesc;
+        featureCards[5].textContent = t.crossChain;
+        featureDescs[5].textContent = t.crossChainDesc;
+        
+        // Stats section
+        const statLabels = document.querySelectorAll('.stat-label');
+        statLabels[0].textContent = t.statsCollateral;
+        statLabels[1].textContent = t.statsDebt;
+        statLabels[2].textContent = t.statsOnChain;
+        statLabels[3].textContent = t.statsGoverned;
+        
+        // Tokenomics - Title & Description
+        document.querySelectorAll('.tokenomics-info h2')[0].textContent = t.tokenomicsTitle;
+        document.querySelectorAll('.tokenomics-info > p')[0].textContent = t.tokenomicsDesc;
+        
+        // Tokenomics - List items
+        const tokenItemTexts = document.querySelectorAll('.token-item-text');
+        tokenItemTexts[0].textContent = t.governanceRights;
+        tokenItemTexts[1].textContent = t.stakingRewards;
+        tokenItemTexts[2].textContent = t.feeDiscounts;
+        tokenItemTexts[3].textContent = t.revenueShare;
+        
+        // Tokenomics - Table
+        document.querySelector('.token-table-title').textContent = t.tokenDistribution;
+        document.querySelector('.token-table-badge').textContent = t.tgeQ2;
+        
+        const tokenTableLabels = document.querySelectorAll('.token-table-label');
+        tokenTableLabels[0].textContent = t.community;
+        tokenTableLabels[1].textContent = t.team;
+        tokenTableLabels[2].textContent = t.treasury;
+        tokenTableLabels[3].textContent = t.investors;
+        tokenTableLabels[4].textContent = t.airdrop;
+        
+        governanceIcons: ["⚖", "🔧", "💰", "⛨"],
+            
+            // Governance section
+            const govSectionLabels = document.querySelectorAll('.section-label');
+        govSectionLabels[2].textContent = t.governanceSectionLabel;
+        
+        const govSectionTitles = document.querySelectorAll('.section-title');
+        govSectionTitles[2].textContent = t.governanceSectionTitle;
+        
+        const govSectionDescs = document.querySelectorAll('.section-desc');
+        govSectionDescs[2].textContent = t.governanceSectionDesc;
+        
+        // Governance icons
+        const govIcons = document.querySelectorAll('.governance-icon');
+        govIcons[0].textContent = t.governanceIcons[0];
+        govIcons[1].textContent = t.governanceIcons[1];
+        govIcons[2].textContent = t.governanceIcons[2];
+        govIcons[3].textContent = t.governanceIcons[3];
+        
+        const govCards = document.querySelectorAll('.governance-card h3');
+        const govDescs = document.querySelectorAll('.governance-card p');
+        
+        govCards[0].textContent = t.tokenGovernance;
+        govDescs[0].textContent = t.tokenGovernanceDesc;
+        govCards[1].textContent = t.parameterControl;
+        govDescs[1].textContent = t.parameterControlDesc;
+        govCards[2].textContent = t.treasuryManagement;
+        govDescs[2].textContent = t.treasuryManagementDesc;
+        govCards[3].textContent = t.securityCouncil;
+        govDescs[3].textContent = t.securityCouncilDesc;
+        
+        // Roadmap
+        const roadmapLabels = document.querySelectorAll('.section-label');
+        roadmapLabels[3].textContent = t.roadmapSectionLabel;
+        
+        const roadmapTitles = document.querySelectorAll('.section-title');
+        roadmapTitles[3].textContent = t.roadmapSectionTitle;
+        
+        const roadmapDescs = document.querySelectorAll('.section-desc');
+        roadmapDescs[3].textContent = t.roadmapSectionDesc;
+        
+        const roadmapPhases = document.querySelectorAll('.roadmap-phase');
+        roadmapPhases[0].textContent = t.phase1;
+        roadmapPhases[1].textContent = t.phase2;
+        roadmapPhases[2].textContent = t.phase3;
+        roadmapPhases[3].textContent = t.phase4;
+        
+        const roadmapItemTitles = document.querySelectorAll('.roadmap-item h3');
+        roadmapItemTitles[0].textContent = t.phase1Title;
+        roadmapItemTitles[1].textContent = t.phase2Title;
+        roadmapItemTitles[2].textContent = t.phase3Title;
+        roadmapItemTitles[3].textContent = t.phase4Title;
+        
+        const roadmapItems = document.querySelectorAll('.roadmap-item ul');
+        roadmapItems[0].innerHTML = '<li>' + t.phase1Items[0] + '</li><li>' + t.phase1Items[1] + '</li><li>' + t.phase1Items[2] + '</li><li>' + t.phase1Items[3] + '</li>';
+        roadmapItems[1].innerHTML = '<li>' + t.phase2Items[0] + '</li><li>' + t.phase2Items[1] + '</li><li>' + t.phase2Items[2] + '</li><li>' + t.phase2Items[3] + '</li>';
+        roadmapItems[2].innerHTML = '<li>' + t.phase3Items[0] + '</li><li>' + t.phase3Items[1] + '</li><li>' + t.phase3Items[2] + '</li><li>' + t.phase3Items[3] + '</li>';
+        roadmapItems[3].innerHTML = '<li>' + t.phase4Items[0] + '</li><li>' + t.phase4Items[1] + '</li><li>' + t.phase4Items[2] + '</li><li>' + t.phase4Items[3] + '</li>';
+        
+        // Footer
+        document.querySelector('.footer-copy').textContent = t.footerCopy;
+    }
+    </script>
 </body>
 </html>

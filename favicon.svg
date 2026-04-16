@@ -7,15 +7,9 @@
     </linearGradient>
   </defs>
   
-  <!-- Background -->
+  <!-- Background: Gold gradient -->
   <rect width="32" height="32" rx="6" fill="url(#goldGrad)"/>
   
-  <!-- Diamond shape -->
-  <path d="M16 6 L24 16 L16 26 L8 16 Z" fill="#0D0D0D" opacity="0.9"/>
-  
-  <!-- Inner diamond -->
-  <path d="M16 10 L20 16 L16 22 L12 16 Z" fill="url(#goldGrad)"/>
-  
-  <!-- USDG Text simplified -->
-  <text x="16" y="15" font-family="serif" font-size="5" font-weight="bold" fill="#E8D5A3" text-anchor="middle" opacity="0">USDG</text>
+  <!-- Diamond symbol: Dark -->
+  <path d="M16 6 L26 16 L16 26 L6 16 Z" fill="#0D0D0D"/>
 </svg>
