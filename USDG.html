@@ -1,594 +1,1151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>USDG | Unified Stable Dollar Governance</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f59e0b'/%3E%3Cstop offset='100%25' style='stop-color:%23ef4444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='20' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-family='Arial' font-size='40' font-weight='bold' text-anchor='middle' fill='%23fff'%3EUD%3C/text%3E%3C/svg%3E">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0a0b1e;
-      --surface: #111227;
-      --primary: #f59e0b;
-      --primary-hover: #fbbf24;
-      --accent: #ef4444;
-      --text: #ffffff;
-      --muted: rgba(255,255,255,0.6);
-      --border: rgba(245,158,11,0.15);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-
-    /* Navbar */
-    .navbar-top {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 32px;
-      background: rgba(10,11,30,0.7);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-    }
-    .navbar-top.scrolled {
-      background: rgba(10,11,30,0.9);
-    }
-    .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; }
-    .logo-icon {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 14px; color: #fff;
-    }
-    .nav-right { display: flex; align-items: center; gap: 12px; }
-    .nav-icon {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.2s; cursor: pointer;
-    }
-    .nav-icon:hover { background: rgba(245,158,11,0.2); border-color: var(--primary); }
-    .nav-icon svg { width: 18px; height: 18px; fill: #fff; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USDG | Ultra Stable Dollar Governance</title>
+    <meta name="description" content="Over-collateralized (150%+) stablecoin protocol with DAO governance">
     
-    /* Left Menu */
-    .navbar-menu {
-      position: fixed; top: 100px; left: 20px; z-index: 1000;
-      display: flex; flex-direction: column; gap: 2px;
-      padding: 10px;
-      background: rgba(10,11,30,0.3);
-      backdrop-filter: blur(8px);
-      border-radius: 12px;
-    }
-    .navbar-menu a { 
-      font-weight: 500; font-size: 13px; color: rgba(255,255,255,0.5); 
-      transition: all 0.2s; padding: 8px 14px; border-radius: 6px;
-    }
-    .navbar-menu a:hover { color: #fff; background: rgba(245,158,11,0.2); }
-    .btn-cta {
-      padding: 10px 20px; border-radius: 999px;
-      background: linear-gradient(135deg, var(--primary), #fbbf24);
-      color: #fff; font-weight: 700; font-size: 14px;
-      display: inline-flex; align-items: center; gap: 8px;
-      border: none; cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(245,158,11,0.4); }
-    .btn-secondary {
-      padding: 12px 24px; border-radius: 999px;
-      background: transparent; border: 1px solid var(--border);
-      color: #fff; font-weight: 600; font-size: 14px;
-      cursor: pointer; transition: all 0.2s;
-    }
-    .btn-secondary:hover { border-color: var(--primary); background: rgba(245,158,11,0.1); transform: translateY(-2px); }
-
-    /* Hero */
-    .hero {
-      min-height: 100vh; display: flex; align-items: center;
-      position: relative; overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 80% 50% at 20% 50%, rgba(245,158,11,0.12), transparent),
-        radial-gradient(ellipse 60% 40% at 80% 30%, rgba(239,68,68,0.08), transparent);
-    }
-    .hero-grid { 
-      display: flex; justify-content: flex-start; align-items: center; 
-      position: relative; width: 100%;
-    }
-    .hero-grid > div:first-child {
-      flex: 1;
-      max-width: 800px;
-      padding: 0 80px 0 100px;
-      z-index: 2;
-    }
-    .hero-visual { 
-      position: absolute; inset: 0; overflow: hidden; 
-      z-index: 1;
-    }
-    .hero-visual canvas { width: 100%; height: 100%; display: block; }
-
-    .tag {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 16px; border-radius: 999px;
-      border: 1px solid rgba(245,158,11,0.5); background: rgba(245,158,11,0.1);
-      color: var(--primary); font-weight: 600; font-size: 14px; margin-bottom: 20px;
-    }
-    .tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); animation: pulse-dot 2s ease-in-out infinite; }
-    @keyframes pulse-dot { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.5); } }
-
-    /* Marquee */
-    .marquee-section { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 20px 0; overflow: hidden; background: rgba(255,255,255,0.02); }
-    .marquee-row { overflow: hidden; margin: 6px 0; }
-    .marquee-track { display: flex; gap: 40px; width: max-content; animation: marquee 30s linear infinite; }
-    .marquee-track.reverse { animation-direction: reverse; }
-    .marquee-track.slow { animation-duration: 40s; }
-    .marquee-item { padding: 8px 20px; border-radius: 999px; font-weight: 600; font-size: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); white-space: nowrap; color: rgba(255,255,255,0.7); }
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-    h1 { font-size: clamp(36px, 5vw, 64px); font-weight: 900; line-height: 1.1; margin-bottom: 24px; letter-spacing: -1px; }
-    h1 .highlight { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .hero-desc { color: var(--muted); font-size: 18px; line-height: 1.7; max-width: 600px; margin-bottom: 32px; }
-
-    /* Sections */
-    .section { padding: 80px 0; }
-    .section-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); color: var(--primary); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
-    .section-title { font-size: clamp(24px, 3vw, 40px); font-weight: 800; margin-bottom: 48px; line-height: 1.2; }
-
-    /* Stats */
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .stat-card { padding: 28px 24px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); text-align: center; transition: all 0.3s; }
-    .stat-card:hover { border-color: var(--primary); background: rgba(245,158,11,0.05); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(245,158,11,0.15); }
-    .stat-value { font-size: 36px; font-weight: 800; margin-bottom: 4px; }
-    .stat-value .accent { color: var(--accent); }
-    .stat-label { color: var(--muted); font-size: 14px; font-weight: 500; }
-
-    /* Features */
-    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .feature-card { padding: 32px 28px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); transition: all 0.3s; }
-    .feature-card:hover { border-color: var(--primary); background: rgba(245,158,11,0.05); transform: translateY(-4px); }
-    .feature-icon { font-size: 32px; margin-bottom: 16px; }
-    .feature-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
-    .feature-card p { color: var(--muted); font-size: 14px; line-height: 1.7; }
-
-    /* Tech */
-    .tech-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .tech-card { padding: 32px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); }
-    .tech-card h3 { font-weight: 700; margin-bottom: 12px; }
-    .tech-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; color: var(--muted); }
-    .tech-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }
-
-    /* Roadmap */
-    .roadmap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .milestone { padding: 24px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); transition: all 0.3s; }
-    .milestone.active { border-color: var(--primary); box-shadow: 0 0 30px rgba(245,158,11,0.2); }
-    .milestone-date { color: var(--primary); font-weight: 700; font-size: 14px; margin-bottom: 8px; }
-    .milestone-title { font-weight: 700; font-size: 18px; margin-bottom: 6px; }
-    .milestone-desc { color: var(--muted); font-size: 13px; }
-
-    /* Community */
-    .socials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 600px; margin: 0 auto; }
-    .social-card { padding: 28px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); transition: all 0.3s; display: block; }
-    .social-card:hover { border-color: var(--primary); transform: translateY(-4px); }
-    .social-icon { font-size: 28px; margin-bottom: 12px; }
-    .social-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-    .social-card p { color: var(--muted); font-size: 13px; }
-
-    /* Footer */
-    footer { border-top: 1px solid var(--border); padding: 60px 0 30px; }
-    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
-    .footer-desc { color: var(--muted); font-size: 14px; line-height: 1.7; margin-top: 12px; }
-    .footer-col h4 { font-weight: 700; margin-bottom: 12px; }
-    .footer-col a { display: block; color: var(--muted); font-size: 14px; padding: 4px 0; transition: color 0.2s; }
-    .footer-col a:hover { color: #fff; }
-    .footer-bottom { text-align: center; color: var(--muted); font-size: 13px; padding-top: 30px; border-top: 1px solid var(--border); margin-top: 40px; }
-
-    /* Language Toggle */
-    .lang-toggle { 
-      padding: 8px 14px; border-radius: 999px; 
-      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); 
-      color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; transition: all 0.2s; 
-    }
-    .lang-toggle:hover { background: rgba(245,158,11,0.3); border-color: var(--primary); }
-
-    /* Mouse Follower */
-    .mouse-glow {
-      position: fixed; width: 350px; height: 350px; pointer-events: none;
-      border-radius: 50%; z-index: 9998;
-      background: radial-gradient(circle, rgba(245,158,11,0.15) 0%, rgba(239,68,68,0.08) 40%, transparent 70%);
-      transform: translate(-50%, -50%);
-      mix-blend-mode: screen;
-      opacity: 1;
-      visibility: visible;
-    }
-
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-visual { height: 360px; }
-      .stats-grid, .features-grid, .socials-grid { grid-template-columns: repeat(2, 1fr); }
-      .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-      .navbar-menu { display: none; }
-      .hero-grid > div:first-child { padding: 0 24px; }
-      .hero-visual { display: none; }
-      h1 { font-size: 32px; }
-      .stats-grid, .features-grid, .socials-grid, .roadmap-grid, .tech-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset & Base */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --gold: #C9A962;
+            --gold-light: #E8D5A3;
+            --gold-dark: #8B7355;
+            --ink: #0D0D0D;
+            --ink-light: #1A1A1A;
+            --ink-mid: #2A2A2A;
+            --paper: #F5F3EE;
+            --paper-dark: #E8E4D9;
+            --emerald: #2D5A4A;
+            --emerald-light: #3D7A64;
+            --text: #1A1A1A;
+            --text-muted: #666;
+            --border: #E0DCD0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--paper);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+        
+        /* Typography */
+        .serif {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+        
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+        
+        /* Header - Banking Style */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(245, 243, 238, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            color: var(--text);
+        }
+        
+        .logo-mark {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .logo-mark::before {
+            content: '◆';
+            color: var(--ink);
+            font-size: 20px;
+        }
+        
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        
+        nav {
+            display: flex;
+            gap: 40px;
+        }
+        
+        nav a {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--text);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .header-cta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--ink-mid);
+            color: var(--text);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background: var(--ink);
+            color: var(--paper);
+            border-color: var(--ink);
+        }
+        
+        .btn-fill {
+            background: var(--gold);
+            color: var(--ink);
+            border: 1px solid var(--gold);
+        }
+        
+        .btn-fill:hover {
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+        }
+        
+        /* Hero - Elegant & Professional */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(201, 169, 98, 0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+        }
+        
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--emerald);
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding: 8px 16px;
+            background: rgba(45, 90, 74, 0.1);
+            border-radius: 4px;
+        }
+        
+        .hero-label::before {
+            content: '●';
+            font-size: 6px;
+        }
+        
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 72px;
+            font-weight: 600;
+            line-height: 1.05;
+            color: var(--ink);
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+        }
+        
+        .hero h1 span {
+            color: var(--gold-dark);
+            font-style: italic;
+        }
+        
+        .hero-desc {
+            font-size: 18px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 40px;
+            max-width: 480px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 40px;
+        }
+        
+        .hero-stat-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+        
+        .hero-stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+        
+        /* Hero Visual - Token Card */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .token-showcase {
+            position: relative;
+            width: 400px;
+            height: 500px;
+        }
+        
+        .token-card {
+            position: absolute;
+            width: 320px;
+            height: 200px;
+            background: linear-gradient(145deg, var(--ink) 0%, var(--ink-light) 100%);
+            border-radius: 16px;
+            padding: 32px;
+            color: var(--paper);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+        }
+        
+        .token-card-main {
+            top: 50px;
+            left: 0;
+            z-index: 10;
+            transform: rotate(-3deg);
+        }
+        
+        .token-card-back {
+            top: 100px;
+            left: 80px;
+            z-index: 5;
+            transform: rotate(3deg);
+            opacity: 0.6;
+        }
+        
+        .token-card-front {
+            top: 150px;
+            left: 40px;
+            z-index: 1;
+            transform: rotate(-6deg);
+            opacity: 0.3;
+        }
+        
+        .token-card-top {
+            position: absolute;
+            width: 320px;
+            height: 200px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 20;
+            transform: rotate(-2deg);
+            box-shadow: 0 40px 80px rgba(201, 169, 98, 0.4);
+        }
+        
+        .token-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .token-card-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        
+        .token-card-chip {
+            width: 50px;
+            height: 40px;
+            background: linear-gradient(135deg, #D4AF37 0%, #B8963A 100%);
+            border-radius: 6px;
+            position: relative;
+        }
+        
+        .token-card-chip::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 8px;
+            right: 8px;
+            height: 1px;
+            background: rgba(0,0,0,0.2);
+        }
+        
+        .token-card-chip::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            width: 8px;
+            height: 8px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .token-card-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+        
+        .token-card-balance {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 28px;
+            font-weight: 500;
+            color: var(--ink);
+        }
+        
+        .token-card-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        
+        .token-card-holder {
+            font-size: 11px;
+            color: rgba(0,0,0,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .token-card-network {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: rgba(0,0,0,0.5);
+        }
+        
+        /* Features - Minimal & Clean */
+        .features {
+            padding: 120px 0;
+            background: var(--ink);
+            position: relative;
+        }
+        
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 600;
+            color: var(--paper);
+            margin-bottom: 16px;
+        }
+        
+        .section-desc {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        
+        .feature-card {
+            background: var(--ink-light);
+            border: 1px solid var(--ink-mid);
+            border-radius: 8px;
+            padding: 40px 32px;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+        
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 24px;
+        }
+        
+        .feature-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--paper);
+            margin-bottom: 12px;
+        }
+        
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+        
+        /* Tokenomics - Classic Banking Table */
+        .tokenomics {
+            padding: 120px 0;
+            background: var(--paper);
+        }
+        
+        .tokenomics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .tokenomics-info h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 24px;
+        }
+        
+        .tokenomics-info p {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+        
+        .token-list {
+            list-style: none;
+        }
+        
+        .token-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .token-item:last-child {
+            border-bottom: none;
+        }
+        
+        .token-item-check {
+            width: 24px;
+            height: 24px;
+            background: var(--emerald);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+        
+        .token-item-text {
+            font-size: 15px;
+            color: var(--text);
+        }
+        
+        .token-table {
+            background: var(--ink);
+            border-radius: 8px;
+            overflow: hidden;
+            padding: 40px;
+        }
+        
+        .token-table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--ink-mid);
+            margin-bottom: 24px;
+        }
+        
+        .token-table-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--paper);
+        }
+        
+        .token-table-badge {
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gold);
+            padding: 6px 12px;
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+        }
+        
+        .token-table-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--ink-mid);
+        }
+        
+        .token-table-row:last-child {
+            border-bottom: none;
+        }
+        
+        .token-table-label {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+        .token-table-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--paper);
+        }
+        
+        /* Stats - Minimal Numbers */
+        .stats {
+            padding: 80px 0;
+            background: var(--ink-light);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 48px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 56px;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 12px;
+        }
+        
+        /* Roadmap - Timeline */
+        .roadmap {
+            padding: 120px 0;
+            background: var(--paper);
+        }
+        
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+        
+        .roadmap-item {
+            position: relative;
+            padding-top: 24px;
+        }
+        
+        .roadmap-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+        }
+        
+        .roadmap-phase {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--gold);
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+        
+        .roadmap-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 16px;
+        }
+        
+        .roadmap-item ul {
+            list-style: none;
+        }
+        
+        .roadmap-item li {
+            font-size: 14px;
+            color: var(--text-muted);
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .roadmap-item li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            background: var(--ink);
+            border-top: 1px solid var(--ink-mid);
+        }
+        
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .footer-logo .logo-mark {
+            width: 36px;
+            height: 36px;
+        }
+        
+        .footer-logo .logo-text {
+            font-size: 22px;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .footer-links a {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+        
+        .footer-copy {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(-2deg); }
+        }
+        
+        .token-card-top {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 56px;
+            }
+            
+            .features-grid, .roadmap-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+            
+            .header-inner nav {
+                display: none;
+            }
+            
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 32px;
+            }
+            
+            .token-showcase {
+                width: 100%;
+                height: 400px;
+            }
+            
+            .features-grid, .tokenomics-grid, .roadmap-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            .footer-inner {
+                flex-direction: column;
+                gap: 24px;
+                text-align: center;
+            }
+            
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 <body>
-  <!-- Mouse Glow Follower -->
-  <div class="mouse-glow" id="mouseGlow" style="left:50%;top:50%;"></div>
-
-  <!-- Top Bar -->
-  <div class="navbar-top" id="navbarTop">
-    <a href="#" class="logo"><div class="logo-icon">UD</div><span>USDG</span></a>
-    <div class="nav-right">
-      <button class="lang-toggle" id="langToggle" onclick="toggleLang()"><span id="langLabel">EN</span></button>
-      <a href="https://twitter.com/usdg" target="_blank" class="nav-icon" aria-label="Twitter">
-        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      </a>
-      <a href="https://t.me/usdg" target="_blank" class="nav-icon" aria-label="Telegram">
-        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.504-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.071-.249-.044c-.106.042-1.793 1.139-5.061 3.283-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-      </a>
-    </div>
-  </div>
-
-  <!-- Left Menu -->
-  <div class="navbar-menu">
-    <a href="#stats" data-i18n="nav_stats">Metrics</a>
-    <a href="#features" data-i18n="nav_features">Features</a>
-    <a href="#tech" data-i18n="nav_tech">Technology</a>
-    <a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a>
-  </div>
-
-  <!-- Hero -->
-  <section class="hero" id="hero">
-    <div class="hero-bg"></div>
-    <div class="container hero-grid">
-      <div>
-        <div class="tag"><span class="tag-dot"></span><span data-i18n="tagline">DeFi + Stablecoin Protocol.</span></div>
-        <h1><span data-i18n="hero_title_1">The Future of </span><span class="highlight" data-i18n="hero_title_2">Stablecoins</span><br><span data-i18n="hero_title_3">& DeFi Infrastructure</span></h1>
-        <p class="hero-desc" data-i18n="hero_desc">USDG is a decentralized stablecoin protocol built for the next generation of DeFi. Fully collateralized, governance-owned, and designed for global financial inclusion.</p>
-        <div class="hero-buttons">
-          <a href="https://t.me/usdg" target="_blank" class="btn-cta"><span data-i18n="btn_community">Join Community</span> →</a>
-          <a href="#features" class="btn-secondary" data-i18n="btn_learn">Learn More</a>
+    <!-- Header -->
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <div class="logo-mark"></div>
+                <div>
+                    <div class="logo-text">USDG</div>
+                    <div class="logo-sub">Protocol</div>
+                </div>
+            </a>
+            <nav>
+                <a href="#features">Protocol</a>
+                <a href="#tokenomics">Tokenomics</a>
+                <a href="#governance">Governance</a>
+                <a href="#roadmap">Roadmap</a>
+            </nav>
+            <div class="header-cta">
+                <a href="#" class="btn btn-outline">Documentation</a>
+                <a href="#" class="btn btn-fill">Launch App</a>
+            </div>
         </div>
-      </div>
-      <div class="hero-visual"><canvas id="heroCanvas"></canvas></div>
-    </div>
-  </section>
-
-  <!-- Marquee -->
-  <section class="marquee-section">
-    <div class="marquee-row"><div class="marquee-track" id="m1"><span class="marquee-item">Over-Collateralized</span><span class="marquee-item">DAO Governance</span><span class="marquee-item">Chainlink Oracle</span><span class="marquee-item">Audited Security</span><span class="marquee-item">Over-Collateralized</span><span class="marquee-item">DAO Governance</span><span class="marquee-item">Chainlink Oracle</span><span class="marquee-item">Audited Security</span></div></div>
-    <div class="marquee-row"><div class="marquee-track slow reverse" id="m2"><span class="marquee-item">1:1 USD Redemption</span><span class="marquee-item">Real-World Assets</span><span class="marquee-item">Auto-Liquidation</span><span class="marquee-item">Multi-Collateral</span><span class="marquee-item">1:1 USD Redemption</span><span class="marquee-item">Real-World Assets</span><span class="marquee-item">Auto-Liquidation</span><span class="marquee-item">Multi-Collateral</span></div></div>
-    <div class="marquee-row"><div class="marquee-track" id="m3" style="animation-duration:35s"><span class="marquee-item">$2B+ Market Cap</span><span class="marquee-item">500K+ Holders</span><span class="marquee-item">DeFi Integration</span><span class="marquee-item">Cross-Chain</span><span class="marquee-item">$2B+ Market Cap</span><span class="marquee-item">500K+ Holders</span><span class="marquee-item">DeFi Integration</span><span class="marquee-item">Cross-Chain</span></div></div>
-  </section>
-
-  <!-- Stats -->
-  <section class="section" id="stats">
-    <div class="container">
-      <div class="section-tag">LIVE METRICS</div>
-      <div class="section-title" data-i18n="stats_title">Protocol Metrics</div>
-      <div class="stats-grid">
-        <div class="stat-card"><div class="stat-value">$<span class="counter" data-target="2500">0</span><span class="accent">M+</span></div><div class="stat-label" data-i18n="stat_tps">Total Minted</div></div>
-        <div class="stat-card"><div class="stat-value"><span class="accent">$</span><span class="counter" data-target="3000">0</span><span class="accent">M+</span></div><div class="stat-label" data-i18n="stat_tvl">Total Value Locked</div></div>
-        <div class="stat-card"><div class="stat-value"><span class="counter" data-target="150">0</span><span class="accent">%+</span></div><div class="stat-label" data-i18n="stat_dapps">Collateral Ratio</div></div>
-        <div class="stat-card"><div class="stat-value"><span class="counter" data-target="500">0</span><span class="accent">K+</span></div><div class="stat-label" data-i18n="stat_volume">Active Vaults</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features -->
-  <section class="section" id="features">
-    <div class="container">
-      <div class="section-tag">CORE FEATURES</div>
-      <div class="section-title" data-i18n="feat_title">Core Features</div>
-      <div class="features-grid">
-        <div class="feature-card"><div class="feature-icon">🏦</div><h3 data-i18n="feat1_title">Over-Collateralized</h3><p data-i18n="feat1_desc">Every USDG is backed by more than 150% in collateral assets. Industry-leading over-collateralization ensures stability even during extreme market volatility.</p></div>
-        <div class="feature-card"><div class="feature-icon">🗳️</div><h3 data-i18n="feat2_title">DAO Governance</h3><p data-i18n="feat2_desc">Community-owned and operated. USDG token holders govern protocol parameters, collateral types, and future development through transparent on-chain voting.</p></div>
-        <div class="feature-card"><div class="feature-icon">🔗</div><h3 data-i18n="feat3_title">Multi-Collateral</h3><p data-i18n="feat3_desc">Support for multiple collateral types including ETH, BTC, and real-world assets. Diversified collateral pools enhance stability and capital efficiency.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tech -->
-  <section class="section" id="tech">
-    <div class="container">
-      <div class="section-tag">TECHNOLOGY</div>
-      <div class="section-title" data-i18n="tech_title">Infrastructure Stack</div>
-      <div class="tech-grid">
-        <div class="tech-card"><h3>Stability Mechanism</h3><div class="tech-item"><span class="tech-dot"></span>Over-Collateralization (150%+)</div><div class="tech-item"><span class="tech-dot"></span>Auto-Liquidation System</div><div class="tech-item"><span class="tech-dot"></span>Chainlink Price Feeds</div></div>
-        <div class="tech-card"><h3>Security & Governance</h3><div class="tech-item"><span class="tech-dot"></span>DAO Treasury Management</div><div class="tech-item"><span class="tech-dot"></span>Timelock Controls</div><div class="tech-item"><span class="tech-dot"></span>Multi-Sig Security</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Roadmap -->
-  <section class="section" id="roadmap">
-    <div class="container">
-      <div class="section-tag">ROADMAP</div>
-      <div class="section-title" data-i18n="roadmap_title">Roadmap</div>
-      <div class="roadmap-grid">
-        <div class="milestone active"><div class="milestone-date">Q3 2024</div><div class="milestone-title" data-i18n="rm1">Concept & Design</div><div class="milestone-desc" data-i18n="rm1d">Whitepaper release and architecture design</div></div>
-        <div class="milestone"><div class="milestone-date">Q1 2025</div><div class="milestone-title" data-i18n="rm2">Testnet Launch</div><div class="milestone-desc" data-i18n="rm2d">Public testnet with developer incentives</div></div>
-        <div class="milestone"><div class="milestone-date">Q2 2025</div><div class="milestone-title" data-i18n="rm3">Mainnet Launch</div><div class="milestone-desc" data-i18n="rm3d">Full mainnet deployment with ecosystem partners</div></div>
-        <div class="milestone"><div class="milestone-date">Q4 2025</div><div class="milestone-title" data-i18n="rm4">Global Rollout</div><div class="milestone-desc" data-i18n="rm4d">Worldwide expansion and institutional adoption</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Community -->
-  <section class="section" id="community">
-    <div class="container">
-      <div class="section-tag">COMMUNITY</div>
-      <div class="section-title" data-i18n="comm_title">Join the USDG Community</div>
-      <div class="socials-grid">
-        <a href="https://twitter.com/usdg" target="_blank" class="social-card"><div class="social-icon">🐦</div><h3>Twitter / X</h3><p>@usdg</p></a>
-        <a href="https://t.me/usdg" target="_blank" class="social-card"><div class="social-icon">✈️</div><h3>Telegram</h3><p>@usdg</p></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer id="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div><div class="logo"><div class="logo-icon">UD</div><span>USDG</span></div><p class="footer-desc" data-i18n="footer_desc">Unified Stable Dollar Governance - A decentralized stablecoin protocol designed for the future of DeFi. Over-collateralized, community-governed, and built for global financial inclusion.</p></div>
-        <div class="footer-col"><h4>Protocol</h4><a href="#" data-i18n="fp1">About</a><a href="#" data-i18n="fp2">Technology</a><a href="#" data-i18n="fp3">Security</a><a href="#" data-i18n="fp4">Governance</a></div>
-        <div class="footer-col"><h4>Developers</h4><a href="#">Docs</a><a href="#">DevHub</a><a href="#">API</a><a href="#">SDK</a></div>
-        <div class="footer-col"><h4>Community</h4><a href="https://twitter.com/usdg" target="_blank">Twitter</a><a href="https://t.me/usdg" target="_blank">Telegram</a><a href="#">Forum</a></div>
-      </div>
-      <div class="footer-bottom">© 2025 USDG Protocol. All rights reserved.</div>
-    </div>
-  </footer>
-
-  <script>
-    // ========== I18N ==========
-    const i18n = {
-      en: {
-        nav_stats:"Metrics",nav_features:"Features",nav_tech:"Technology",nav_roadmap:"Roadmap",
-        tagline:"DeFi + Stablecoin Protocol.",
-        hero_title_1:"The Future of ",hero_title_2:"Stablecoins",hero_title_3:"& DeFi Infrastructure",
-        hero_desc:"USDG is a decentralized stablecoin protocol built for the next generation of DeFi. Fully collateralized, governance-owned, and designed for global financial inclusion.",
-        btn_community:"Join Community",btn_learn:"Learn More",btn_testnet:"Join Testnet",
-        stats_title:"Protocol Metrics",
-        stat_tps:"Total Minted",stat_tvl:"Total Value Locked",stat_dapps:"Collateral Ratio",stat_volume:"Active Vaults",
-        feat_title:"Core Features",
-        feat1_title:"Over-Collateralized",feat1_desc:"Every USDG is backed by more than 150% in collateral assets. Industry-leading over-collateralization ensures stability even during extreme market volatility.",
-        feat2_title:"DAO Governance",feat2_desc:"Community-owned and operated. USDG token holders govern protocol parameters, collateral types, and future development through transparent on-chain voting.",
-        feat3_title:"Multi-Collateral",feat3_desc:"Support for multiple collateral types including ETH, BTC, and real-world assets. Diversified collateral pools enhance stability and capital efficiency.",
-        tech_title:"Infrastructure Stack",
-        roadmap_title:"Roadmap",
-        rm1:"Phase 1",rm1d:"Protocol design and audit",
-        rm2:"Phase 2",rm2d:"Testnet and incentives",
-        rm3:"Phase 3",rm3d:"Mainnet launch",
-        rm4:"Phase 4",rm4d:"Global expansion",
-        comm_title:"Join the USDG Community",comm_discord:"USDG Community",
-        footer_desc:"Unified Stable Dollar Governance - A decentralized stablecoin protocol designed for the future of DeFi. Over-collateralized, community-governed, and built for global financial inclusion.",
-        fp1:"About",fp2:"Technology",fp3:"Security",fp4:"Governance"
-      },
-      zh: {
-        nav_stats:"指标",nav_features:"特性",nav_tech:"技术",nav_roadmap:"路线图",
-        tagline:"DeFi + 稳定币协议。",
-        hero_title_1:"稳定币的",hero_title_2:"未来",hero_title_3:"与 DeFi 基础设施",
-        hero_desc:"USDG 是为下一代 DeFi 设计的去中心化稳定币协议。完全抵押、社区治理、专为全球金融普惠而构建。",
-        btn_community:"加入社区",btn_learn:"了解更多",btn_testnet:"加入测试网",
-        stats_title:"协议数据",
-        stat_tps:"总铸造量",stat_tvl:"总锁仓价值",stat_dapps:"抵押率",stat_volume:"活跃金库",
-        feat_title:"核心特性",
-        feat1_title:"超额抵押",feat1_desc:"每个 USDG 由超过 150% 的抵押资产支持。行业领先的超额抵押确保在极端市场波动期间也能保持稳定。",
-        feat2_title:"DAO 治理",feat2_desc:"社区拥有和运营。USDG 代币持有者通过透明的链上投票治理协议参数、抵押类型和未来开发。",
-        feat3_title:"多抵押",feat3_desc:"支持多种抵押类型，包括 ETH、BTC 和现实世界资产。多元化的抵押池增强稳定性和资本效率。",
-        tech_title:"技术栈",
-        roadmap_title:"路线图",
-        rm1:"第一阶段",rm1d:"协议设计与审计",
-        rm2:"第二阶段",rm2d:"测试网与激励计划",
-        rm3:"第三阶段",rm3d:"主网上线",
-        rm4:"第四阶段",rm4d:"全球扩展",
-        comm_title:"加入 USDG 社区",comm_discord:"USDG 社区",
-        footer_desc:"Unified Stable Dollar Governance - 为 DeFi 未来设计的去中心化稳定币协议。超额抵押、社区治理、专为全球金融普惠而构建。",
-        fp1:"关于",fp2:"技术",fp3:"安全",fp4:"治理"
-      }
-    };
-    let currentLang = localStorage.getItem('usdg-lang') || 'en';
-
-    function toggleLang() {
-      currentLang = currentLang === 'en' ? 'zh' : 'en';
-      localStorage.setItem('usdg-lang', currentLang);
-      applyLang();
-    }
-    function applyLang() {
-      const lang = i18n[currentLang];
-      document.getElementById('langLabel').textContent = currentLang === 'en' ? '中文' : 'EN';
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (lang[key]) el.textContent = lang[key];
-      });
-    }
+    </header>
     
-    // Apply saved language on load
-    document.addEventListener('DOMContentLoaded', applyLang);
-
-    // ========== NAVBAR SCROLL ==========
-    const navbarTop = document.getElementById('navbarTop');
-    window.addEventListener('scroll', () => {
-      navbarTop.classList.toggle('scrolled', window.scrollY > 40);
-    }, { passive: true });
-
-    // ========== MOUSE FOLLOWER ==========
-    const mouseGlow = document.getElementById('mouseGlow');
-    let mouseX = 0, mouseY = 0;
-    let glowX = 0, glowY = 0;
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-label">Decentralized Stablecoin Protocol</div>
+                    <h1>Sound Money for <span>DeFi</span></h1>
+                    <p class="hero-desc">
+                        Ultra Stable Dollar Governance (USDG) is an over-collateralized stablecoin protocol 
+                        with 150%+ collateral ratio. Governed by a transparent, community-owned DAO.
+                    </p>
+                    <div class="hero-stats">
+                        <div>
+                            <div class="hero-stat-value">150%+</div>
+                            <div class="hero-stat-label">Collateral Ratio</div>
+                        </div>
+                        <div>
+                            <div class="hero-stat-value">1:1</div>
+                            <div class="hero-stat-label">USD Peg</div>
+                        </div>
+                        <div>
+                            <div class="hero-stat-value">DAO</div>
+                            <div class="hero-stat-label">Governance</div>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-fill">Mint USDG</a>
+                        <a href="#" class="btn btn-outline">Read Whitepaper</a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="token-showcase">
+                        <div class="token-card token-card-back"></div>
+                        <div class="token-card token-card-front"></div>
+                        <div class="token-card token-card-top">
+                            <div class="token-card-header">
+                                <div class="token-card-logo">USDG</div>
+                                <div class="token-card-chip"></div>
+                            </div>
+                            <div class="token-card-name">Ultra Stable Dollar</div>
+                            <div class="token-card-balance">$1.00</div>
+                            <div class="token-card-details">
+                                <div class="token-card-holder">USDG Protocol</div>
+                                <div class="token-card-network">Ethereum</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
     
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    });
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Protocol Features</div>
+                <h2 class="section-title">Built for Stability</h2>
+                <p class="section-desc">Every design decision prioritizes stability, security, and decentralization.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">◈</div>
+                    <h3>Over-Collateralized</h3>
+                    <p>150%+ collateral ratio ensures solvency even during extreme market conditions. Fully transparent on-chain.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⬡</div>
+                    <h3>Multi-Collateral</h3>
+                    <p>Support for blue-chip assets including BTC, ETH, and stablecoins. Diversified risk profile.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">◎</div>
+                    <h3>DAO Governance</h3>
+                    <p>Protocol owned by the community. Token holders vote on parameters, upgrades, and treasury.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">◉</div>
+                    <h3>Permissionless</h3>
+                    <p>Anyone can mint USDG or participate in governance. No gatekeepers, no approval required.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">◇</div>
+                    <h3>Audited Security</h3>
+                    <p>Multiple security audits from leading firms. Bug bounty program and transparent risk management.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⬢</div>
+                    <h3>Cross-Chain</h3>
+                    <p>Deploy across Ethereum, Solana, and more. Bridge seamlessly with trusted infrastructure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
     
-    function animateGlow() {
-      glowX += (mouseX - glowX) * 0.08;
-      glowY += (mouseY - glowY) * 0.08;
-      mouseGlow.style.left = glowX + 'px';
-      mouseGlow.style.top = glowY + 'px';
-      requestAnimationFrame(animateGlow);
-    }
-    animateGlow();
-
-    // ========== COUNTER ANIMATION ==========
-    function animateCounter(el, target, prefix, suffix) {
-      const duration = 2000;
-      const start = performance.now();
-      function update(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const val = Math.floor(eased * target);
-        if (target >= 1000000000) el.textContent = prefix + (val / 1000000000).toFixed(1) + 'B' + suffix;
-        else if (target >= 1000) el.textContent = prefix + val.toLocaleString() + suffix;
-        else el.textContent = prefix + val + suffix;
-        if (progress < 1) requestAnimationFrame(update);
-        else {
-          if (target >= 1000000000) el.textContent = '$2B+';
-          else if (target >= 1000) el.textContent = prefix + target.toLocaleString() + suffix;
-          else el.textContent = prefix + target + suffix;
-        }
-      }
-      requestAnimationFrame(update);
-    }
-    const counterObs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const counters = entry.target.querySelectorAll('.counter');
-          counters.forEach((c, i) => {
-            if (!c.dataset.counted) {
-              c.dataset.counted = 'true';
-              const target = parseInt(c.dataset.target);
-              setTimeout(() => animateCounter(c, target, '', ''), i * 200);
-            }
-          });
-          counterObs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.3 });
-    counterObs.observe(document.getElementById('stats'));
-
-    // Mouse tracking - global
-    let globalMouseX = 0, globalMouseY = 0;
-    document.addEventListener('mousemove', (e) => {
-      globalMouseX = e.clientX;
-      globalMouseY = e.clientY;
-    });
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">150%+</div>
+                    <div class="stat-label">Collateral Ratio</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">$0</div>
+                    <div class="stat-label">Protocol Debt</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">On-Chain</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">DAO</div>
+                    <div class="stat-label">Governed</div>
+                </div>
+            </div>
+        </div>
+    </section>
     
-    // Initialize canvas after page loads
-    function initHeroCanvas() {
-      const heroCanvas = document.getElementById('heroCanvas');
-      if (!heroCanvas) return;
-      
-      const hCtx = heroCanvas.getContext('2d');
-      const parent = heroCanvas.parentElement;
-      let hW = parent.clientWidth;
-      let hH = parent.clientHeight;
-      
-      heroCanvas.width = hW * window.devicePixelRatio;
-      heroCanvas.height = hH * window.devicePixelRatio;
-      heroCanvas.style.width = hW + 'px';
-      heroCanvas.style.height = hH + 'px';
-      hCtx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
-      
-      window.addEventListener('resize', () => {
-        hW = parent.clientWidth;
-        hH = parent.clientHeight;
-        heroCanvas.width = hW * window.devicePixelRatio;
-        heroCanvas.height = hH * window.devicePixelRatio;
-        heroCanvas.style.width = hW + 'px';
-        heroCanvas.style.height = hH + 'px';
-      });
-
-      // Stablecoin/USD themed coins
-      const coins = [];
-      const coinSymbols = ['$', 'USD', '💵', '🏦', '💰', '◈', '✦', '⬡', '✧', 'Ƒ'];
-      for (let i = 0; i < 10; i++) {
-        coins.push({
-          x: Math.random() * hW,
-          y: Math.random() * hH,
-          r: 18 + Math.random() * 20,
-          vx: (Math.random() - 0.5) * 0.6,
-          vy: (Math.random() - 0.5) * 0.6,
-          symbol: coinSymbols[Math.floor(Math.random() * coinSymbols.length)],
-          opacity: 0.2 + Math.random() * 0.3
-        });
-      }
-
-      function drawHero() {
-        hCtx.clearRect(0, 0, hW, hH);
-        
-        // Background glow following global mouse
-        const rect = parent.getBoundingClientRect();
-        const localMouseX = globalMouseX - rect.left;
-        const localMouseY = globalMouseY - rect.top;
-        
-        if (localMouseX > 0 && localMouseX < hW && localMouseY > 0 && localMouseY < hH) {
-          const gradient = hCtx.createRadialGradient(localMouseX, localMouseY, 0, localMouseX, localMouseY, 150);
-          gradient.addColorStop(0, 'rgba(245, 158, 11, 0.25)');
-          gradient.addColorStop(0.5, 'rgba(239, 68, 68, 0.1)');
-          gradient.addColorStop(1, 'transparent');
-          hCtx.fillStyle = gradient;
-          hCtx.fillRect(0, 0, hW, hH);
-        }
-
-        // Draw coins
-        coins.forEach(coin => {
-          const dx = localMouseX - coin.x;
-          const dy = localMouseY - coin.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 180) {
-            coin.vx += dx * 0.001;
-            coin.vy += dy * 0.001;
-          }
-          
-          coin.x += coin.vx;
-          coin.y += coin.vy;
-          
-          if (coin.x < coin.r || coin.x > hW - coin.r) coin.vx *= -1;
-          if (coin.y < coin.r || coin.y > hH - coin.r) coin.vy *= -1;
-          
-          coin.vx *= 0.995;
-          coin.vy *= 0.995;
-          
-          hCtx.beginPath();
-          hCtx.arc(coin.x, coin.y, coin.r, 0, Math.PI * 2);
-          hCtx.fillStyle = `rgba(245, 158, 11, ${coin.opacity})`;
-          hCtx.fill();
-          hCtx.strokeStyle = `rgba(239, 68, 68, ${coin.opacity * 0.7})`;
-          hCtx.lineWidth = 2;
-          hCtx.stroke();
-          
-          hCtx.fillStyle = `rgba(255, 255, 255, ${coin.opacity * 1.5})`;
-          hCtx.font = `${coin.r * 0.9}px Arial`;
-          hCtx.textAlign = 'center';
-          hCtx.textBaseline = 'middle';
-          hCtx.fillText(coin.symbol, coin.x, coin.y);
-        });
-        
-        requestAnimationFrame(drawHero);
-      }
-      drawHero();
-    }
+    <!-- Tokenomics -->
+    <section class="tokenomics" id="tokenomics">
+        <div class="container">
+            <div class="tokenomics-grid">
+                <div class="tokenomics-info">
+                    <h2>USDG Token</h2>
+                    <p>The governance token that powers the USDG protocol. Token holders own the protocol and make decisions collectively.</p>
+                    <ul class="token-list">
+                        <li class="token-item">
+                            <span class="token-item-check">✓</span>
+                            <span class="token-item-text">Protocol Governance Rights</span>
+                        </li>
+                        <li class="token-item">
+                            <span class="token-item-check">✓</span>
+                            <span class="token-item-text">Staking Rewards</span>
+                        </li>
+                        <li class="token-item">
+                            <span class="token-item-check">✓</span>
+                            <span class="token-item-text">Fee Discounts</span>
+                        </li>
+                        <li class="token-item">
+                            <span class="token-item-check">✓</span>
+                            <span class="token-item-text">Protocol Revenue Share</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="token-table">
+                    <div class="token-table-header">
+                        <div class="token-table-title">Token Distribution</div>
+                        <div class="token-table-badge">TGE Q2 2026</div>
+                    </div>
+                    <div class="token-table-row">
+                        <span class="token-table-label">Community & Incentives</span>
+                        <span class="token-table-value">40%</span>
+                    </div>
+                    <div class="token-table-row">
+                        <span class="token-table-label">Team & Development</span>
+                        <span class="token-table-value">20%</span>
+                    </div>
+                    <div class="token-table-row">
+                        <span class="token-table-label">Treasury</span>
+                        <span class="token-table-value">25%</span>
+                    </div>
+                    <div class="token-table-row">
+                        <span class="token-table-label">Investors</span>
+                        <span class="token-table-value">10%</span>
+                    </div>
+                    <div class="token-table-row">
+                        <span class="token-table-label">Airdrop & Marketing</span>
+                        <span class="token-table-value">5%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
     
-    // Start after DOM ready
-    initHeroCanvas();
-  </script>
+    <!-- Roadmap -->
+    <section class="roadmap" id="roadmap">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Timeline</div>
+                <h2 class="section-title">Roadmap</h2>
+                <p class="section-desc">Our path to building the most secure stablecoin in DeFi.</p>
+            </div>
+            
+            <div class="roadmap-grid">
+                <div class="roadmap-item">
+                    <div class="roadmap-phase">PHASE 01 · Q1 2026</div>
+                    <h3>Foundation</h3>
+                    <ul>
+                        <li>Smart Contract Development</li>
+                        <li>Security Audit</li>
+                        <li>Testnet Launch</li>
+                        <li>Community Building</li>
+                    </ul>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-phase">PHASE 02 · Q2 2026</div>
+                    <h3>Launch</h3>
+                    <ul>
+                        <li>Mainnet Deployment</li>
+                        <li>USDG Token TGE</li>
+                        <li>Staking Program</li>
+                        <li>Initial Vaults</li>
+                    </ul>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-phase">PHASE 03 · Q3 2026</div>
+                    <h3>Expansion</h3>
+                    <ul>
+                        <li>Multi-Collateral Support</li>
+                        <li>Cross-Chain Bridge</li>
+                        <li>DAO Governance Live</li>
+                        <li>DeFi Integrations</li>
+                    </ul>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-phase">PHASE 04 · Q4 2026</div>
+                    <h3>Scale</h3>
+                    <ul>
+                        <li>Institutional Onboarding</li>
+                        <li>New Collateral Types</li>
+                        <li>Protocol Upgrades</li>
+                        <li>Global Expansion</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-inner">
+            <div class="footer-logo">
+                <div class="logo-mark"></div>
+                <span class="logo-text">USDG</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Twitter</a>
+                <a href="#">Discord</a>
+                <a href="#">GitHub</a>
+                <a href="#">Docs</a>
+                <a href="#">Medium</a>
+            </div>
+            <div class="footer-copy">© 2026 USDG Protocol · All Rights Reserved</div>
+        </div>
+    </footer>
 </body>
 </html>
